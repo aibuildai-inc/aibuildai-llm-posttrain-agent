@@ -15,8 +15,14 @@ class KbServiceConfigError(ValueError):
 
 
 def kb_base_url() -> str:
-    """Return the configured kb service base URL: ``AIBUILDAI_KB_BASE_URL``, or the public AIBuildAI Kb."""
-    return _normalize_base_url(os.environ.get(AIBUILDAI_KB_BASE_URL, "https://32.194.230.84/open"))
+    """Return the configured kb service base URL from ``AIBUILDAI_KB_BASE_URL``."""
+    raw = os.environ.get(AIBUILDAI_KB_BASE_URL, "").strip()
+    if not raw:
+        raise KbServiceConfigError(
+            f"{AIBUILDAI_KB_BASE_URL} must be set when mcps.kb is enabled; "
+            "host the service from https://github.com/aibuildai-inc/aibuildai-knowledge-base"
+        )
+    return _normalize_base_url(raw)
 
 
 def kb_mcp_url() -> str:

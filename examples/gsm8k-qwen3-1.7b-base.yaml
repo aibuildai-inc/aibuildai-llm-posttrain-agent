@@ -310,7 +310,7 @@ memory:
   max_chars: 30000
   user_dir: ~/.aibuildai/memory
 mcps:
-  kb: { type: reference }   # the knowledge base: skill retrieval for every role
+  kb: { type: reference }   # requires AIBUILDAI_KB_BASE_URL (host from aibuildai-inc/aibuildai-knowledge-base)
 plugins: {}
 agents: {}
 skills: {}
